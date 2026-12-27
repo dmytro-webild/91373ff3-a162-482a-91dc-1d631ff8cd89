@@ -7,6 +7,7 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 type TeamMember = {
   name: string;
   role: string;
+  imageAlt?: string;
 } & ({ imageSrc: string; videoSrc?: never } | { videoSrc: string; imageSrc?: never });
 
 const TeamGlassCards = ({
@@ -17,6 +18,7 @@ const TeamGlassCards = ({
   secondaryButton,
   members,
   textAnimation,
+  ariaLabel = "Hizmetler bölümü",
 }: {
   tag: string;
   title: string;
@@ -25,8 +27,9 @@ const TeamGlassCards = ({
   secondaryButton?: { text: string; href: string };
   members: TeamMember[];
   textAnimation: "slide-up" | "fade-blur" | "fade";
+  ariaLabel?: string;
 }) => (
-  <section aria-label="Team section" className="py-20">
+  <section aria-label={ariaLabel} className="py-20">
     <div className="flex flex-col gap-8 md:gap-10">
       <div className="flex flex-col items-center gap-2 w-content-width mx-auto">
         <div className="px-3 py-1 mb-1 text-sm card rounded w-fit">
@@ -61,17 +64,21 @@ const TeamGlassCards = ({
         <GridOrCarousel >
           {members.map((member) => (
             <div key={member.name} className="relative aspect-4/5 rounded overflow-hidden">
-              <ImageOrVideo imageSrc={member.imageSrc} videoSrc={member.videoSrc} />
+              <ImageOrVideo imageSrc={member.imageSrc} videoSrc={member.videoSrc} alt={member.imageAlt || member.name} />
 
               <div
-                className="absolute inset-x-0 bottom-0 h-1/3 backdrop-blur-xl"
+                className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-foreground/80 via-foreground/35 to-transparent pointer-events-none"
+                aria-hidden="true"
+              />
+              <div
+                className="absolute inset-x-0 bottom-0 h-1/3 backdrop-blur-xl pointer-events-none"
                 style={{ maskImage: "linear-gradient(to bottom, transparent, black 60%)" }}
                 aria-hidden="true"
               />
 
               <div className="absolute inset-x-6 bottom-6 xl:inset-x-7 xl:bottom-7 2xl:inset-x-8 2xl:bottom-8 flex flex-col text-background">
-                <span className="text-2xl font-semibold leading-snug truncate">{member.name}</span>
-                <span className="text-base leading-snug truncate">{member.role}</span>
+                <span className="text-2xl font-semibold leading-snug">{member.name}</span>
+                <span className="text-base leading-snug text-background/90">{member.role}</span>
               </div>
             </div>
           ))}

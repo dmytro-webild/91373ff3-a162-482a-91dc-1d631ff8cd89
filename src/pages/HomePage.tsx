@@ -1,241 +1,305 @@
-import { ShieldCheck, Clock, Award, Heart, BadgeCheck } from "lucide-react";
+import { useState } from "react";
+import {
+  ShieldCheck,
+  Clock,
+  Award,
+  Sparkles,
+  Droplets,
+  Star,
+  MapPin,
+  Phone,
+  Globe,
+  Navigation,
+  Heart,
+} from "lucide-react";
 import { StyleProvider } from "@/components/ui/StyleProvider";
 import SiteBackgroundSlot from "@/components/ui/SiteBackgroundSlot";
 import HeroOverlayMarquee from "@/components/sections/hero/HeroOverlayMarquee";
 import TeamGlassCards from "@/components/sections/team/TeamGlassCards";
-import FeaturesResultsComparison from "@/components/sections/features/FeaturesResultsComparison";
+import SkinToneQuiz from "@/components/sections/features/SkinToneQuiz";
 import TestimonialTrustCard from "@/components/sections/testimonial/TestimonialTrustCard";
 import TeamOverlayCardsGrid from "@/components/sections/team/TeamOverlayCardsGrid";
 import FaqSimple from "@/components/sections/faq/FaqSimple";
 import ContactSplitForm from "@/components/sections/contact/ContactSplitForm";
 
+const MAPS_DIRECTIONS_URL =
+  "https://www.google.com/maps/search/?api=1&query=%C5%9Een%20Apt%2C%20Bostanc%C4%B1%2C%20Tayyareci%20Resmi%20Sok.%20No%3A24%2C%2034744%20Kad%C4%B1k%C3%B6y%2F%C4%B0stanbul";
+
 export default function HomePage() {
+  const [quizSummary, setQuizSummary] = useState<string>("");
+
   return (
-<StyleProvider siteBackground="aurora" heroBackground="none" buttonVariant="arrow">
-        <SiteBackgroundSlot />
+    <StyleProvider siteBackground="aurora" heroBackground="none" buttonVariant="arrow">
+      <SiteBackgroundSlot />
 
-        
+      <div id="hero" data-section="hero">
+        <HeroOverlayMarquee
+          textAnimation="fade-blur"
+          tag="Bostancı, Kadıköy · Kadın İşletmesi"
+          title="Lily’s Beauty Studio"
+          description="Bostancı’da lazer epilasyon, bölgesel zayıflama ve profesyonel cilt bakımı. Kişiye özel seans planlaması, temiz stüdyo ortamı ve özenli uzman desteğiyle tanışın."
+          primaryButton={{ text: "Online Randevu Al", href: "#contact" }}
+          secondaryButton={{ text: "0530 993 44 13", href: "tel:+905309934413" }}
+          imageSrc="https://img.b2bpic.net/free-photo/room-interior-with-bed-massage_23-2150461389.jpg"
+          imageAlt="Room interior with bed for massage"
+          avatarsLabel="4,9 / 5 Puan · 834 yorum"
+          items={[
+            { text: "4,9 Puan · 834 Yorum", icon: Star },
+            { text: "Kadın & Erkek Lazer Epilasyon", icon: Sparkles },
+            { text: "Bölgesel Zayıflama", icon: Heart },
+            { text: "Profesyonel Cilt Bakımı", icon: Droplets },
+            { text: "Mahremiyet & Hijyen Odaklı", icon: ShieldCheck },
+            { text: "Kadın İşletmesi", icon: Award },
+            { text: "Pazar Kapalı · Pzt Açılış 10:00", icon: Clock },
+          ]}
+        />
+      </div>
 
-        <div id="hero" data-section="hero">
-          <HeroOverlayMarquee
-            textAnimation="fade-blur"
-            tag="Aesthetic Medicine"
-            title="Where Science Meets Beauty"
-            description="Advanced aesthetic treatments in a serene, luxurious setting. Our board-certified specialists deliver natural-looking results tailored to you."
-            primaryButton={{ text: "Book an Appointment", href: "#contact" }}
-            secondaryButton={{ text: "(555) 320-8800", href: "tel:5553208800" }}
-            imageSrc="https://storage.googleapis.com/webild/default/templates/med-spa/hero/hero.webp"
-            avatarsSrc={[
-              "https://storage.googleapis.com/webild/default/templates/med-spa/team/team-doctor-1.webp",
-              "https://storage.googleapis.com/webild/default/templates/med-spa/team/team-assistant-1.webp",
-              "https://storage.googleapis.com/webild/default/templates/med-spa/team/team-doctor-2.webp",
-            ]}
-            avatarsLabel="Trusted by 2,000+ clients"
-            items={[
-              { text: "Board-Certified Specialists", icon: ShieldCheck },
-              { text: "Same-Day Appointments", icon: Clock },
-              { text: "10+ Years Experience", icon: Award },
-              { text: "Natural-Looking Results", icon: Heart },
-              { text: "FDA-Approved Treatments", icon: BadgeCheck },
-            ]}
-          />
-        </div>
+      <div id="services" data-section="services">
+        <TeamGlassCards
+          textAnimation="fade-blur"
+          ariaLabel="Hizmetlerimiz"
+          tag="Hizmetlerimiz"
+          title="Kişiye Özel Bakım Uygulamaları"
+          description="İlk görüşmede cilt ve kıl yapınız değerlendirilir; size uygun cihaz ve seans programı açıkça planlanır."
+          members={[
+            {
+              name: "Lazer Epilasyon",
+              role: "Cilt ve kıl yapısına uygun kişiselleştirilmiş seans planı",
+              imageSrc: "https://img.b2bpic.net/free-photo/woman-receiving-laser-epilation-treatment-her-face_107420-74044.jpg",
+              imageAlt: "Woman receiving laser epilation treatment on her face",
+            },
+            {
+              name: "Erkek Lazer Epilasyon",
+              role: "Deneyimli ekip ve işlem sırasında mahremiyet önceliği",
+              imageSrc: "https://img.b2bpic.net/free-photo/person-enjoying-scalp-massage-spa_23-2151454818.jpg",
+              imageAlt: "Person enjoying a scalp massage at spa",
+            },
+            {
+              name: "Bölgesel Zayıflama",
+              role: "Bölgesel incelme ve bakım hedeflerinize özel program",
+              imageSrc: "https://img.b2bpic.net/free-photo/closeup-woman-getting-reductive-reaffirming-body-treatment-health-beauty-spa-some-copy-space_662251-2050.jpg",
+              imageAlt: "Closeup of a woman getting a reductive and reaffirming body treatment at a health and beauty spa. Some copy space",
+            },
+            {
+              name: "Cilt Bakımı",
+              role: "Temizlik, nem dengesi ve canlı görünüm odaklı bakım",
+              imageSrc: "https://img.b2bpic.net/free-photo/young-woman-mask-face-relaxing-spa-salon_176420-7579.jpg",
+              imageAlt: "Young woman in mask for face relaxing in spa salon.",
+            },
+            {
+              name: "Bölgesel Beyazlatma",
+              role: "Koltuk altı, diz ve dirseklerde kozmetik ton bakımı",
+              imageSrc: "https://img.b2bpic.net/free-photo/natural-products-arrangement-top-view_23-2148899417.jpg",
+              imageAlt: "Natural products arrangement top view",
+            },
+            {
+              name: "Cilt Tonu Eşitleme",
+              role: "Yüz ve bölgesel ton farklılıklarına yönelik seçenekler",
+              imageSrc: "https://img.b2bpic.net/free-photo/young-girl-with-perfect-light-brown-skin-beautiful-curly-black-hair-smiling-camera-studio_633478-967.jpg",
+              imageAlt: "Young girl with perfect light brown skin and beautiful curly black hair smiling at the camera in studio",
+            },
+          ]}
+        />
+      </div>
 
-        <div id="services" data-section="services">
-          <TeamGlassCards
-            textAnimation="fade-blur"
-            tag="Our Services"
-            title="Treatments We Offer"
-            description="Personalized aesthetic treatments designed to enhance your natural beauty."
-            members={[
-              {
-                name: "Botox & Fillers",
-                role: "Smooth fine lines and restore volume",
-                imageSrc: "https://storage.googleapis.com/webild/default/templates/med-spa/services/service1.webp",
-              },
-              {
-                name: "Laser Skin Resurfacing",
-                role: "Reduce scars, wrinkles, and sun damage",
-                imageSrc: "https://storage.googleapis.com/webild/default/templates/med-spa/services/service2.webp",
-              },
-              {
-                name: "Chemical Peels",
-                role: "Reveal brighter, smoother skin",
-                imageSrc: "https://storage.googleapis.com/webild/default/templates/med-spa/services/service3.webp",
-              },
-              {
-                name: "Microneedling",
-                role: "Boost collagen and firm your skin",
-                imageSrc: "https://storage.googleapis.com/webild/default/templates/med-spa/services/service4.webp",
-              },
-              {
-                name: "Body Contouring",
-                role: "Non-invasive sculpting and tightening",
-                imageSrc: "https://storage.googleapis.com/webild/default/templates/med-spa/services/service5.webp",
-              },
-              {
-                name: "IV Therapy",
-                role: "Hydration and wellness from within",
-                imageSrc: "https://storage.googleapis.com/webild/default/templates/med-spa/services/service6.webp",
-              },
-            ]}
-          />
-        </div>
+      <div id="cilt-tonu-testi" data-section="cilt-tonu-testi">
+        <SkinToneQuiz
+          textAnimation="fade-blur"
+          tag="Ücretsiz Online Test"
+          title="Cilt Tonu Eşitsizliği Testi"
+          description="Koltuk altı, diz veya dirsek bölgenizde ton farklılığı mı var? İlgilendiğiniz bölgeleri seçerek kozmetik bakım seçeneklerini keşfedin."
+          onConsult={(summary) => setQuizSummary(summary)}
+          options={[
+            {
+              id: "koltuk-alti",
+              title: "Koltuk altı kararması",
+              subtitle: "Hassas bölgeye uygun kozmetik ton bakımı değerlendirmesi",
+              guidance:
+                "Koltuk altı bölgesindeki ton farklılıkları için cilt yapınıza uygun, tahrişten kaçınan bölgesel bakım ve ton eşitleme uygulamaları uzman görüşmesiyle planlanır.",
+            },
+            {
+              id: "diz-dirsek",
+              title: "Diz ve dirseklerde ton farklılığı",
+              subtitle: "Kuruluk ve sürtünme kaynaklı koyulaşmaya yönelik bakım",
+              guidance:
+                "Diz ve dirsek gibi yoğun sürtünmeye maruz kalan bölgelerde düzenli nem desteğiyle birlikte bölgesel beyazlatma ve ton eşitleme seçenekleri değerlendirilir.",
+            },
+            {
+              id: "yuz-tonu",
+              title: "Yüzde cilt tonu eşitsizliği",
+              subtitle: "Daha dengeli ve aydınlık cilt görünümü için cilt bakımı",
+              guidance:
+                "Yüz bölgesindeki ton farklılıklarına yönelik profesyonel cilt bakımı ve kozmetik ton dengeleme adımları cilt tipiniz incelendikten sonra belirlenir.",
+            },
+            {
+              id: "bolgesel-bakim",
+              title: "Bölgesel bakım ihtiyaçları",
+              subtitle: "Diğer bölgeler için kişiselleştirilmiş bakım ve ön görüşme",
+              guidance:
+                "İhtiyaç duyduğunuz bölgeye göre değerlendirme yapılarak kozmetik bakım seçenekleri, süreç ve seans planlaması açıkça paylaşılır.",
+            },
+          ]}
+        />
+      </div>
 
-        <div id="results" data-section="results">
-          <FeaturesResultsComparison
-            textAnimation="fade-blur"
-            tag="Before & After"
-            title="Real Results"
-            description="See the transformations our clients experience with our treatments."
-            items={[
-              {
-                treatment: "Botox & Fillers",
-                detail: "2 sessions · 4 weeks",
-                beforeSrc: "https://storage.googleapis.com/webild/default/templates/med-spa/results/before-1.webp",
-                afterSrc: "https://storage.googleapis.com/webild/default/templates/med-spa/results/after-1.webp",
-              },
-              {
-                treatment: "Laser Resurfacing",
-                detail: "3 sessions · 6 weeks",
-                beforeSrc: "https://storage.googleapis.com/webild/default/templates/med-spa/results/before-2.webp",
-                afterSrc: "https://storage.googleapis.com/webild/default/templates/med-spa/results/after-2.webp",
-              },
-              {
-                treatment: "Chemical Peel",
-                detail: "4 sessions · 8 weeks",
-                beforeSrc: "https://storage.googleapis.com/webild/default/templates/med-spa/results/before-3.webp",
-                afterSrc: "https://storage.googleapis.com/webild/default/templates/med-spa/results/after-3.webp",
-              },
-              {
-                treatment: "Microneedling",
-                detail: "6 sessions · 12 weeks",
-                beforeSrc: "https://storage.googleapis.com/webild/default/templates/med-spa/results/before-4.webp",
-                afterSrc: "https://storage.googleapis.com/webild/default/templates/med-spa/results/after-4.webp",
-              },
-              {
-                treatment: "Body Contouring",
-                detail: "4 sessions · 8 weeks",
-                beforeSrc: "https://storage.googleapis.com/webild/default/templates/med-spa/results/before-5.webp",
-                afterSrc: "https://storage.googleapis.com/webild/default/templates/med-spa/results/after-5.webp",
-              },
-              {
-                treatment: "IV Therapy Glow",
-                detail: "Monthly · 3 months",
-                beforeSrc: "https://storage.googleapis.com/webild/default/templates/med-spa/results/before-6.webp",
-                afterSrc: "https://storage.googleapis.com/webild/default/templates/med-spa/results/after-6.webp",
-              },
-              {
-                treatment: "Skin Rejuvenation",
-                detail: "5 sessions · 10 weeks",
-                beforeSrc: "https://storage.googleapis.com/webild/default/templates/med-spa/results/before-7.webp",
-                afterSrc: "https://storage.googleapis.com/webild/default/templates/med-spa/results/after-7.webp",
-              },
-            ]}
-          />
-        </div>
+      <div id="testimonials" data-section="testimonials">
+        <TestimonialTrustCard
+          textAnimation="fade-blur"
+          tag="Danışan Yorumu"
+          quote="“Kadıköy’de erkek lazer epilasyon için uzun süre güvenilir bir yer aradıktan sonra Lily’s Beauty Studio’yu tercih ettim. İlk görüşmede cilt ve kıl yapım incelendi, bana uygun cihaz ve seans programı açıkça anlatıldı. Özellikle erkek lazer epilasyon konusunda deneyimli olmaları ve işlem sırasında mahremiyete dikkat etmeleri benim için önemliydi. Bostancı’daki salon temiz ve düzenli, çalışanlar da ilgili. Seanslarım ilerledikçe kıl yoğunluğunda belirgin azalma gördüm.”"
+          rating={5}
+          author="Yusuf Aşınmaz · Erkek Lazer Epilasyon Danışanı"
+          subLabel="Genel değerlendirme: 4,9 / 5 · 834 yorum"
+        />
+      </div>
 
-        <div id="testimonials" data-section="testimonials">
-          <TestimonialTrustCard
-            textAnimation="fade-blur"
-            quote="The results are so natural — my friends just say I look well-rested. The team at Lumière made me feel completely comfortable from the first consultation."
-            rating={5}
-            author="Olivia M., Botox Client"
-            avatars={[
-              { name: "Olivia M.", imageSrc: "https://storage.googleapis.com/webild/default/templates/med-spa/team/team-assistant-1.webp" },
-              { name: "Rachel S.", imageSrc: "https://storage.googleapis.com/webild/default/templates/med-spa/team/team-assistant-2.webp" },
-              { name: "Danielle K.", imageSrc: "https://storage.googleapis.com/webild/default/templates/med-spa/team/team-assistant-3.webp" },
-              { name: "Emily T.", imageSrc: "https://storage.googleapis.com/webild/default/templates/med-spa/team/team-doctor-1.webp" },
-              { name: "Sophia L.", imageSrc: "https://storage.googleapis.com/webild/default/templates/med-spa/team/team-doctor-2.webp" },
-            ]}
-          />
-        </div>
+      <div id="alanlar" data-section="alanlar">
+        <TeamOverlayCardsGrid
+          textAnimation="fade-blur"
+          ariaLabel="Öne çıkan bakım alanları"
+          tag="Bakım Odaklarımız"
+          title="İhtiyacınıza Göre Bölgesel Yaklaşım"
+          description="Bostancı, Kadıköy’deki stüdyomuzda temizlik, düzen, ilgili hizmet ve kişisel konfor her zaman ön plandadır."
+          members={[
+            {
+              name: "Koltuk Altı Bakımı",
+              role: "Ton Eşitleme",
+              imageSrc: "https://img.b2bpic.net/free-photo/close-up-blonde-model-with-wide-smile-copy-space_23-2148313465.jpg",
+              imageAlt: "Close-up blonde model with wide smile and copy-space",
+            },
+            {
+              name: "Diz & Dirsek Bakımı",
+              role: "Bölgesel Bakım",
+              imageSrc: "https://img.b2bpic.net/free-photo/sideways-woman-holding-cream-copy-space_23-2148752512.jpg",
+              imageAlt: "Sideways woman holding cream copy space",
+            },
+            {
+              name: "Yüz Tonu Eşitleme",
+              role: "Cilt Bakımı",
+              imageSrc: "https://img.b2bpic.net/free-photo/smiley-young-woman-posing-front-view_23-2149408750.jpg",
+              imageAlt: "Smiley young woman posing front view",
+            },
+            {
+              name: "Erkek Lazer Epilasyon",
+              role: "Mahremiyet Odaklı",
+              imageSrc: "https://img.b2bpic.net/free-photo/serene-spa-room-with-mountain-view_23-2151934190.jpg",
+              imageAlt: "Serene spa room with mountain view",
+            },
+            {
+              name: "Bölgesel Zayıflama",
+              role: "Kişisel Program",
+              imageSrc: "https://img.b2bpic.net/free-photo/side-view-woman-getting-massaged-spa_23-2149871285.jpg",
+              imageAlt: "Side view woman getting massaged at spa",
+            },
+            {
+              name: "Temiz & Düzenli Salon",
+              role: "Bostancı, Kadıköy",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/med-spa/hero/hero.webp",
+              imageAlt: "clean luxury aesthetic salon interior soft white blush decor",
+            },
+          ]}
+        />
+      </div>
 
-        <div id="team" data-section="team">
-          <TeamOverlayCardsGrid
-            textAnimation="fade-blur"
-            tag="Our Team"
-            title="Meet the Experts"
-            description="Board-certified professionals dedicated to your care and confidence."
-            members={[
-              {
-                name: "Dr. Elena Vasquez",
-                role: "Medical Director",
-                imageSrc: "https://storage.googleapis.com/webild/default/templates/med-spa/team/team-doctor-1.webp",
-              },
-              {
-                name: "Emily Wright",
-                role: "Laser Technician",
-                imageSrc: "https://storage.googleapis.com/webild/default/templates/med-spa/team/team-assistant-2.webp",
-              },
-              {
-                name: "Maria Lopez",
-                role: "Aesthetic Nurse",
-                imageSrc: "https://storage.googleapis.com/webild/default/templates/med-spa/team/team-assistant-1.webp",
-              },
-              {
-                name: "Dr. Natalie Kim",
-                role: "Dermatologist",
-                imageSrc: "https://storage.googleapis.com/webild/default/templates/med-spa/team/team-doctor-2.webp",
-              },
-              {
-                name: "Sophie Taylor",
-                role: "Patient Coordinator",
-                imageSrc: "https://storage.googleapis.com/webild/default/templates/med-spa/team/team-assistant-3.webp",
-              },
-            ]}
-          />
-        </div>
+      <div id="faq" data-section="faq">
+        <FaqSimple
+          textAnimation="fade-blur"
+          tag="Sıkça Sorulan Sorular"
+          title="Merak Edilenler"
+          description="Bostancı’daki ilk ziyaretiniz ve hizmetlerimiz hakkında bilmeniz gerekenler."
+          items={[
+            {
+              question: "İlk görüşmede nasıl bir değerlendirme yapılıyor?",
+              answer:
+                "İlk görüşmede cilt ve kıl yapınız incelenir; size uygun cihaz, kozmetik bakım seçenekleri ve seans programı açıkça anlatılır.",
+            },
+            {
+              question: "Erkek lazer epilasyon hizmetiniz var mı?",
+              answer:
+                "Evet. Erkek lazer epilasyon konusunda deneyimli ekibimizle işlem sırasında mahremiyete ve konfora özen göstererek hizmet veriyoruz.",
+            },
+            {
+              question: "Ücretsiz cilt tonu eşitsizliği testi nasıl çalışır?",
+              answer:
+                "Sayfadaki test bölümünden koltuk altı, diz ve dirsek, yüz veya bölgesel bakım ihtiyaçlarınızı seçerek kozmetik bakım seçenekleri hakkında ön bilgi alabilir ve ardından uzmanlarımızla iletişime geçebilirsiniz.",
+            },
+            {
+              question: "Çalışma saatleriniz nedir?",
+              answer:
+                "Pazar günleri kapalıyız; pazartesi günleri açılış saatimiz 10:00’dur. Uygun seans ve randevu saatleri için 0530 993 44 13 numaralı telefondan bize ulaşabilirsiniz.",
+            },
+            {
+              question: "Stüdyonuz Bostancı’da tam olarak nerede?",
+              answer:
+                "Şen Apt, Bostancı, Tayyareci Resmi Sok. No:24, 34744 Kadıköy/İstanbul adresindeyiz. Konum kodu: X34V+6W Kadıköy, İstanbul.",
+            },
+          ]}
+        />
+      </div>
 
-        <div id="faq" data-section="faq">
-          <FaqSimple
-            textAnimation="fade-blur"
-            tag="FAQ"
-            title="Frequently Asked Questions"
-            description="Everything you need to know before your first visit."
-            items={[
-              {
-                question: "Is Botox safe?",
-                answer: "Yes. Botox has been FDA-approved for cosmetic use for over 20 years. Our board-certified injectors use precise techniques to ensure safe, natural-looking results with minimal downtime.",
-              },
-              {
-                question: "How long do filler results last?",
-                answer: "Depending on the type of filler and treatment area, results typically last 6 to 18 months. We'll discuss expected longevity during your consultation and create a maintenance plan.",
-              },
-              {
-                question: "What should I expect during my first visit?",
-                answer: "Your first visit includes a complimentary consultation where we discuss your goals, assess your skin, and recommend a personalized treatment plan. There's no pressure to commit on the same day.",
-              },
-              {
-                question: "Is there downtime after treatments?",
-                answer: "Most of our treatments have little to no downtime. Botox and fillers may cause mild redness for a few hours. Laser and microneedling may require 2-5 days of recovery depending on the intensity.",
-              },
-              {
-                question: "Do you offer financing options?",
-                answer: "Yes, we partner with CareCredit and Cherry to offer flexible financing plans. We also offer package pricing for multi-session treatments to help make your goals more affordable.",
-              },
-            ]}
-          />
-        </div>
-
-        <div id="contact" data-section="contact">
-          <ContactSplitForm
-            textAnimation="fade-blur"
-            tag="Contact"
-            title="Book Your Consultation"
-            description="Tell us about your goals and we'll create a personalized treatment plan."
-            inputs={[
-              { name: "name", type: "text", placeholder: "Full Name", required: true },
-              { name: "email", type: "email", placeholder: "Email Address", required: true },
-              { name: "phone", type: "tel", placeholder: "Phone Number" },
-            ]}
-            textarea={{ name: "message", placeholder: "Tell us about your goals...", rows: 4, required: true }}
-            buttonText="Request Appointment"
-            imageSrc="https://storage.googleapis.com/webild/default/templates/med-spa/services/service1.webp"
-          />
-        </div>
-
-        
-      </StyleProvider>
+      <div id="contact" data-section="contact">
+        <ContactSplitForm
+          textAnimation="fade-blur"
+          tag="İletişim & Randevu"
+          title="Online Randevu ve Ön Görüşme"
+          description="Lazer epilasyon, bölgesel zayıflama, cilt bakımı veya cilt tonu eşitleme uygulamaları hakkında bilgi almak için bize ulaşın."
+          inputs={[
+            { name: "name", type: "text", placeholder: "Adınız Soyadınız", required: true },
+            { name: "phone", type: "tel", placeholder: "Telefon Numaranız", required: true },
+            { name: "email", type: "email", placeholder: "E-posta Adresiniz" },
+          ]}
+          textarea={{
+            name: "message",
+            placeholder: "İlgilendiğiniz hizmet veya bakım bölgesini kısaca yazın...",
+            rows: 4,
+            required: true,
+          }}
+          prefilledMessage={quizSummary}
+          buttonText="Randevu Talebi Gönder"
+          sendingText="Gönderiliyor..."
+          successText="Talebiniz alındı. Uzmanlarımız en kısa sürede sizinle iletişime geçecektir."
+          errorText="Gönderim sırasında bir sorun oluştu. Dilerseniz 0530 993 44 13 numarasından doğrudan arayabilirsiniz."
+          imageSrc="https://img.b2bpic.net/free-photo/hotel-lobby-with-impressive-design-modern-furniture-expensive-resort-accommodation-with-marble-floors-empty-reception-front-desk-with-computers-service-bell-registration_482257-61927.jpg"
+          imageAlt="Hotel lobby with impressive design and modern furniture, expensive resort accommodation with marble floors. Empty recept"
+          details={[
+            {
+              icon: Phone,
+              label: "Telefon",
+              value: "0530 993 44 13",
+              href: "tel:+905309934413",
+            },
+            {
+              icon: MapPin,
+              label: "Adres",
+              value: "Şen Apt, Bostancı, Tayyareci Resmi Sok. No:24, 34744 Kadıköy/İstanbul",
+              href: MAPS_DIRECTIONS_URL,
+            },
+            {
+              icon: Navigation,
+              label: "Konum Kodu",
+              value: "X34V+6W Kadıköy, İstanbul",
+              href: MAPS_DIRECTIONS_URL,
+            },
+            {
+              icon: Clock,
+              label: "Çalışma Durumu",
+              value: "Pzt açılış: 10:00 · Pazar günleri kapalı",
+            },
+            {
+              icon: Globe,
+              label: "Web Sitesi",
+              value: "lilysbeautystudio.com",
+              href: "https://lilysbeautystudio.com",
+            },
+            {
+              icon: Award,
+              label: "İşletme Bilgisi",
+              value: "Kadın İşletmesi · 4,9 / 5 (834 yorum)",
+            },
+          ]}
+        />
+      </div>
+    </StyleProvider>
   );
 }
