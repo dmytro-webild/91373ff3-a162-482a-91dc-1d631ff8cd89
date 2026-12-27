@@ -40,8 +40,8 @@ export default function HomePage() {
           description="Bostancı’da lazer epilasyon, bölgesel zayıflama ve profesyonel cilt bakımı. Kişiye özel seans planlaması, temiz stüdyo ortamı ve özenli uzman desteğiyle tanışın."
           primaryButton={{ text: "Online Randevu Al", href: "#contact" }}
           secondaryButton={{ text: "0530 993 44 13", href: "tel:+905309934413" }}
-          imageSrc="photo://serene luxury minimalist beauty studio interior soft blush beige lighting"
-          imageAlt="Lily’s Beauty Studio Bostancı modern ve ferah bakım stüdyosu iç mekanı"
+          imageSrc="https://img.b2bpic.net/free-photo/room-interior-with-bed-massage_23-2150461389.jpg"
+          imageAlt="Room interior with bed for massage"
           avatarsLabel="4,9 / 5 Puan · 834 yorum"
           items={[
             { text: "4,9 Puan · 834 Yorum", icon: Star },
@@ -66,38 +66,38 @@ export default function HomePage() {
             {
               name: "Lazer Epilasyon",
               role: "Cilt ve kıl yapısına uygun kişiselleştirilmiş seans planı",
-              imageSrc: "photo://modern laser hair removal beauty treatment room woman smooth skin",
-              imageAlt: "Lazer epilasyon uygulama odası ve profesyonel bakım",
+              imageSrc: "https://img.b2bpic.net/free-photo/woman-receiving-laser-epilation-treatment-her-face_107420-74044.jpg",
+              imageAlt: "Woman receiving laser epilation treatment on her face",
             },
             {
               name: "Erkek Lazer Epilasyon",
               role: "Deneyimli ekip ve işlem sırasında mahremiyet önceliği",
-              imageSrc: "photo://men skincare grooming clean minimalist spa studio",
-              imageAlt: "Erkek lazer epilasyon için temiz ve özel bakım alanı",
+              imageSrc: "https://img.b2bpic.net/free-photo/person-enjoying-scalp-massage-spa_23-2151454818.jpg",
+              imageAlt: "Person enjoying a scalp massage at spa",
             },
             {
               name: "Bölgesel Zayıflama",
               role: "Bölgesel incelme ve bakım hedeflerinize özel program",
-              imageSrc: "photo://body contouring regional slimming spa aesthetic clinic treatment",
-              imageAlt: "Bölgesel zayıflama ve vücut bakımı uygulaması",
+              imageSrc: "https://img.b2bpic.net/free-photo/closeup-woman-getting-reductive-reaffirming-body-treatment-health-beauty-spa-some-copy-space_662251-2050.jpg",
+              imageAlt: "Closeup of a woman getting a reductive and reaffirming body treatment at a health and beauty spa. Some copy space",
             },
             {
               name: "Cilt Bakımı",
               role: "Temizlik, nem dengesi ve canlı görünüm odaklı bakım",
-              imageSrc: "photo://facial skincare treatment relaxing aesthetic spa salon",
-              imageAlt: "Profesyonel yüz cilt bakımı seansı",
+              imageSrc: "https://img.b2bpic.net/free-photo/young-woman-mask-face-relaxing-spa-salon_176420-7579.jpg",
+              imageAlt: "Young woman in mask for face relaxing in spa salon.",
             },
             {
               name: "Bölgesel Beyazlatma",
               role: "Koltuk altı, diz ve dirseklerde kozmetik ton bakımı",
-              imageSrc: "photo://brightening skincare cream smooth shoulder minimalist spa",
-              imageAlt: "Bölgesel cilt tonu bakım kremi ve uygulama",
+              imageSrc: "https://img.b2bpic.net/free-photo/natural-products-arrangement-top-view_23-2148899417.jpg",
+              imageAlt: "Natural products arrangement top view",
             },
             {
               name: "Cilt Tonu Eşitleme",
               role: "Yüz ve bölgesel ton farklılıklarına yönelik seçenekler",
-              imageSrc: "photo://radiant glowing facial skin close up soft natural light",
-              imageAlt: "Aydınlık ve dengeli cilt görünümü",
+              imageSrc: "https://img.b2bpic.net/free-photo/young-girl-with-perfect-light-brown-skin-beautiful-curly-black-hair-smiling-camera-studio_633478-967.jpg",
+              imageAlt: "Young girl with perfect light brown skin and beautiful curly black hair smiling at the camera in studio",
             },
           ]}
         />
@@ -165,38 +165,38 @@ export default function HomePage() {
             {
               name: "Koltuk Altı Bakımı",
               role: "Ton Eşitleme",
-              imageSrc: "photo://smooth clean shoulder underarm skincare natural soft pink light",
-              imageAlt: "Koltuk altı bölgesel cilt bakımı",
+              imageSrc: "https://img.b2bpic.net/free-photo/close-up-blonde-model-with-wide-smile-copy-space_23-2148313465.jpg",
+              imageAlt: "Close-up blonde model with wide smile and copy-space",
             },
             {
               name: "Diz & Dirsek Bakımı",
               role: "Bölgesel Bakım",
-              imageSrc: "photo://moisturizing skincare lotion applying arm soft aesthetic",
-              imageAlt: "Diz ve dirsek bölgesel nemlendirici cilt bakımı",
+              imageSrc: "https://img.b2bpic.net/free-photo/sideways-woman-holding-cream-copy-space_23-2148752512.jpg",
+              imageAlt: "Sideways woman holding cream copy space",
             },
             {
               name: "Yüz Tonu Eşitleme",
               role: "Cilt Bakımı",
-              imageSrc: "photo://woman glowing clear skin minimalist beauty portrait",
-              imageAlt: "Yüzde cilt tonu eşitleme ve parlaklık bakımı",
+              imageSrc: "https://img.b2bpic.net/free-photo/smiley-young-woman-posing-front-view_23-2149408750.jpg",
+              imageAlt: "Smiley young woman posing front view",
             },
             {
               name: "Erkek Lazer Epilasyon",
               role: "Mahremiyet Odaklı",
-              imageSrc: "photo://clean modern minimalist spa cabin towels soft light",
-              imageAlt: "Mahremiyet odaklı modern bakım kabini",
+              imageSrc: "https://img.b2bpic.net/free-photo/serene-spa-room-with-mountain-view_23-2151934190.jpg",
+              imageAlt: "Serene spa room with mountain view",
             },
             {
               name: "Bölgesel Zayıflama",
               role: "Kişisel Program",
-              imageSrc: "photo://wellness spa body care aesthetic treatment bed",
-              imageAlt: "Bölgesel zayıflama bakım alanı",
+              imageSrc: "https://img.b2bpic.net/free-photo/side-view-woman-getting-massaged-spa_23-2149871285.jpg",
+              imageAlt: "Side view woman getting massaged at spa",
             },
             {
               name: "Temiz & Düzenli Salon",
               role: "Bostancı, Kadıköy",
-              imageSrc: "photo://clean luxury aesthetic salon interior soft white blush decor",
-              imageAlt: "Lily’s Beauty Studio Bostancı hijyenik iç mekan",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/med-spa/hero/hero.webp",
+              imageAlt: "clean luxury aesthetic salon interior soft white blush decor",
             },
           ]}
         />
@@ -260,8 +260,8 @@ export default function HomePage() {
           sendingText="Gönderiliyor..."
           successText="Talebiniz alındı. Uzmanlarımız en kısa sürede sizinle iletişime geçecektir."
           errorText="Gönderim sırasında bir sorun oluştu. Dilerseniz 0530 993 44 13 numarasından doğrudan arayabilirsiniz."
-          imageSrc="photo://minimalist beauty clinic reception desk soft blush flowers"
-          imageAlt="Lily’s Beauty Studio Bostancı karşılama ve randevu alanı"
+          imageSrc="https://img.b2bpic.net/free-photo/hotel-lobby-with-impressive-design-modern-furniture-expensive-resort-accommodation-with-marble-floors-empty-reception-front-desk-with-computers-service-bell-registration_482257-61927.jpg"
+          imageAlt="Hotel lobby with impressive design and modern furniture, expensive resort accommodation with marble floors. Empty recept"
           details={[
             {
               icon: Phone,
