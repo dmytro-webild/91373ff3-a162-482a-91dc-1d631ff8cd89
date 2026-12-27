@@ -99,7 +99,7 @@ const NavbarCentered = ({ logo, navItems, ctaButton }: NavbarCenteredProps) => {
             className="md:hidden fixed z-1000 top-3 left-3 right-3 p-6 rounded card"
           >
             <div className="flex items-center justify-between mb-6">
-              <p className="text-xl text-foreground">Menu</p>
+              <p className="text-xl text-foreground">Menü</p>
               <div
                 className="flex items-center justify-center shrink-0 size-9 rounded cursor-pointer primary-button"
                 onClick={() => setMenuOpen(false)}

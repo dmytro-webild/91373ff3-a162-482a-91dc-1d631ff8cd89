@@ -6,6 +6,7 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 type TeamMember = {
   name: string;
   role: string;
+  imageAlt?: string;
 } & ({ imageSrc: string; videoSrc?: never } | { videoSrc: string; imageSrc?: never });
 
 const TeamOverlayCardsGrid = ({
@@ -16,6 +17,7 @@ const TeamOverlayCardsGrid = ({
   secondaryButton,
   members,
   textAnimation,
+  ariaLabel = "Öne çıkan alanlar",
 }: {
   tag: string;
   title: string;
@@ -24,8 +26,9 @@ const TeamOverlayCardsGrid = ({
   secondaryButton?: { text: string; href: string };
   members: TeamMember[];
   textAnimation: "slide-up" | "fade-blur" | "fade";
+  ariaLabel?: string;
 }) => (
-  <section aria-label="Team section" className="py-20">
+  <section aria-label={ariaLabel} className="py-20">
     <div className="flex flex-col gap-8 md:gap-10">
       <div className="flex flex-col items-center gap-2 w-content-width mx-auto">
         <div className="px-3 py-1 mb-1 text-sm card rounded w-fit">
@@ -61,12 +64,12 @@ const TeamOverlayCardsGrid = ({
           {members.map((member) => (
             <div key={member.name} className="relative aspect-4/5 card rounded">
               <div className="relative w-full h-full rounded overflow-hidden">
-                <ImageOrVideo imageSrc={member.imageSrc} videoSrc={member.videoSrc} />
+                <ImageOrVideo imageSrc={member.imageSrc} videoSrc={member.videoSrc} alt={member.imageAlt || member.name} />
 
-                <div className="absolute inset-x-4 bottom-4 xl:inset-x-5 xl:bottom-5 2xl:inset-x-6 2xl:bottom-6 flex items-center justify-between gap-4 xl:gap-5 2xl:gap-6 p-4 xl:p-5 2xl:p-6 card backdrop-blur-sm rounded">
-                  <span className="text-xl font-semibold leading-snug truncate">{member.name}</span>
-                  <div className="px-3 py-2 text-sm primary-button text-primary-cta-text rounded">
-                    <p className="truncate">{member.role}</p>
+                <div className="absolute inset-x-4 bottom-4 xl:inset-x-5 xl:bottom-5 2xl:inset-x-6 2xl:bottom-6 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 p-4 xl:p-5 2xl:p-6 card backdrop-blur-sm rounded">
+                  <span className="text-xl font-semibold leading-snug">{member.name}</span>
+                  <div className="shrink-0 max-w-full px-3 py-1.5 text-sm primary-button text-primary-cta-text rounded">
+                    <p>{member.role}</p>
                   </div>
                 </div>
               </div>

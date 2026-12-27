@@ -17,7 +17,7 @@ const FooterLinkItem = ({ label, href, onClick }: FooterLink) => {
   return (
     <button
       onClick={handleClick}
-      className="text-base hover:opacity-75 transition-opacity cursor-pointer"
+      className="text-base text-left hover:opacity-75 transition-opacity cursor-pointer"
     >
       {label}
     </button>

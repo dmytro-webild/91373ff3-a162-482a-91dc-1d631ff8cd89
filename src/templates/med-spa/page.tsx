@@ -20,7 +20,7 @@ export default function MedSpaTemplate() {
         <SiteBackgroundSlot />
 
         <NavbarCentered
-          logo="Lumière Med Spa"
+          logo="Lily’s Beauty Studio"
           navItems={[
             { name: "Services", href: "#services" },
             { name: "Results", href: "#results" },
@@ -37,7 +37,7 @@ export default function MedSpaTemplate() {
             title="Where Science Meets Beauty"
             description="Advanced aesthetic treatments in a serene, luxurious setting. Our board-certified specialists deliver natural-looking results tailored to you."
             primaryButton={{ text: "Book an Appointment", href: "#contact" }}
-            secondaryButton={{ text: "(555) 320-8800", href: "tel:5553208800" }}
+            secondaryButton={{ text: "0530 993 44 13", href: "tel:+905309934413" }}
             imageSrc="https://storage.googleapis.com/webild/default/templates/med-spa/hero/hero.webp"
             avatarsSrc={[
               "https://storage.googleapis.com/webild/default/templates/med-spa/team/team-doctor-1.webp",
@@ -152,7 +152,7 @@ export default function MedSpaTemplate() {
         <div id="testimonials" data-section="testimonials">
           <TestimonialTrustCard
             textAnimation="fade-blur"
-            quote="The results are so natural — my friends just say I look well-rested. The team at Lumière made me feel completely comfortable from the first consultation."
+            quote="The results are so natural — my friends just say I look well-rested. The team at Lily’s Beauty Studio made me feel completely comfortable from the first consultation."
             rating={5}
             author="Olivia M., Botox Client"
             avatars={[
@@ -250,7 +250,7 @@ export default function MedSpaTemplate() {
         </div>
 
         <FooterSimpleCard
-          brand="Lumière Med Spa"
+          brand="Lily’s Beauty Studio"
           columns={[
             {
               title: "Treatments",
@@ -274,13 +274,13 @@ export default function MedSpaTemplate() {
             {
               title: "Contact",
               items: [
-                { label: "(555) 320-8800", href: "tel:5553208800" },
-                { label: "hello@lumieremedspa.com", href: "mailto:hello@lumieremedspa.com" },
-                { label: "Beverly Hills, CA" },
+                { label: "0530 993 44 13", href: "tel:+905309934413" },
+                { label: "lilysbeautystudio.com", href: "https://lilysbeautystudio.com" },
+                { label: "Şen Apt, Bostancı, Tayyareci Resmi Sok. No:24, 34744 Kadıköy/İstanbul" },
               ],
             },
           ]}
-          copyright="© 2026 Lumière Med Spa"
+          copyright="© 2026 Lily’s Beauty Studio"
           links={[
             { label: "Privacy", href: "#" },
             { label: "Terms", href: "#" },

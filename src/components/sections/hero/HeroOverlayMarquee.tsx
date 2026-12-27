@@ -16,6 +16,8 @@ type HeroOverlayMarqueeProps = {
   avatarsLabel?: string;
   items: { text: string; icon: LucideIcon }[];
   textAnimation: "slide-up" | "fade-blur" | "fade";
+  imageAlt?: string;
+  ariaLabel?: string;
 } & ({ imageSrc: string; videoSrc?: never } | { videoSrc: string; imageSrc?: never });
 
 const HeroOverlayMarquee = ({
@@ -29,22 +31,34 @@ const HeroOverlayMarquee = ({
   items,
   imageSrc,
   videoSrc,
+  imageAlt,
+  ariaLabel = "Ana bölüm",
   textAnimation,
 }: HeroOverlayMarqueeProps) => {
   return (
     <section
-      aria-label="Hero section"
+      aria-label={ariaLabel}
       className="relative overflow-hidden flex flex-col justify-between mb-20 w-full h-svh"
     >
       <HeroBackgroundSlot />
       <ImageOrVideo
         imageSrc={imageSrc}
         videoSrc={videoSrc}
+        alt={imageAlt}
         className="absolute inset-0 object-cover w-full h-full rounded-none"
       />
 
       <div
-        className="absolute z-10 left-0 top-0 w-[150vw] h-[150vw] -translate-x-1/2 -translate-y-1/2 backdrop-blur mask-[radial-gradient(circle,black_20%,transparent_70%)]"
+        className="absolute inset-0 z-10 bg-gradient-to-r from-foreground/60 via-foreground/30 to-transparent pointer-events-none"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute inset-x-0 top-0 h-28 z-10 bg-gradient-to-b from-background/75 via-background/35 to-transparent pointer-events-none"
+        aria-hidden="true"
+      />
+
+      <div
+        className="absolute z-10 left-0 top-0 w-[150vw] h-[150vw] -translate-x-1/2 -translate-y-1/2 backdrop-blur mask-[radial-gradient(circle,black_20%,transparent_70%)] pointer-events-none"
         aria-hidden="true"
       />
 
@@ -75,11 +89,15 @@ const HeroOverlayMarquee = ({
             <Button text={secondaryButton.text} href={secondaryButton.href} variant="secondary" animationDelay={0.1} />
           </div>
 
-          {avatarsSrc && avatarsSrc.length > 0 && (
+          {avatarsSrc && avatarsSrc.length > 0 ? (
             <div className="mt-3 md:mt-4">
               <AvatarGroup avatarsSrc={avatarsSrc} size="lg" label={avatarsLabel} labelClassName="text-primary-cta-text" />
             </div>
-          )}
+          ) : avatarsLabel ? (
+            <div className="mt-3 md:mt-4 px-4 py-2 w-fit card rounded">
+              <p className="text-sm font-medium text-foreground">{avatarsLabel}</p>
+            </div>
+          ) : null}
         </div>
       </div>
 
@@ -87,7 +105,7 @@ const HeroOverlayMarquee = ({
         <div className="flex w-max animate-marquee-horizontal" style={{ animationDuration: "30s" }}>
           {[...items, ...items, ...items, ...items].map((item, index) => (
             <div key={index} className="flex items-center shrink-0 gap-1 mx-3 pl-2 pr-4 py-2 card rounded">
-              <item.icon className="h-(--text-base) text-foreground" />
+              <item.icon className="h-(--text-base) w-(--text-base) text-foreground shrink-0" />
               <span className="whitespace-nowrap text-base font-medium text-foreground">{item.text}</span>
             </div>
           ))}
